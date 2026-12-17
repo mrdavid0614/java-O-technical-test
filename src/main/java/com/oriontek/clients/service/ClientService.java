@@ -26,8 +26,7 @@ public class ClientService {
             return clientRepository.findAllByOrderByIdAsc();
         }
         String text = search.trim();
-        return clientRepository
-                .findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCaseOrderByIdAsc(text, text);
+        return clientRepository.searchByName(text);
     }
 
     @Transactional(readOnly = true)
