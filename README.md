@@ -36,6 +36,8 @@ La API queda disponible en `http://localhost:8080`.
 
 👉 **Swagger UI:** http://localhost:8080/swagger-ui.html (ahí se pueden probar todos los endpoints).
 
+👉 **`requests.http`:** peticiones de ejemplo de todos los endpoints (incluidos los errores 400, 404 y 409), listas para ejecutar con un clic desde IntelliJ IDEA o VS Code (extensión *REST Client*).
+
 Las tablas (`clients` y `addresses`) se crean automáticamente al arrancar.
 
 Para apagar la base de datos: `docker compose down` (los datos se guardan en un volumen de Docker).

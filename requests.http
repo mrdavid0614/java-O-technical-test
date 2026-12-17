@@ -1,0 +1,131 @@
+### Peticiones de ejemplo para probar la API
+
+@baseUrl = http://localhost:8080/api
+@clientId = 1
+@addressId = 1
+
+
+### =============== CLIENTES ===============
+
+### Crear un cliente con dos direcciones
+POST {{baseUrl}}/clients
+Content-Type: application/json
+
+{
+  "firstName": "Juan",
+  "lastName": "Pérez",
+  "email": "juan@example.com",
+  "phone": "809-555-1234",
+  "addresses": [
+    {
+      "street": "Calle 1 #10",
+      "city": "Santo Domingo",
+      "country": "República Dominicana"
+    },
+    {
+      "street": "Av. Duarte #25",
+      "city": "Santiago",
+      "province": "Santiago",
+      "postalCode": "51000",
+      "country": "República Dominicana"
+    }
+  ]
+}
+
+### Crear un cliente sin direcciones
+POST {{baseUrl}}/clients
+Content-Type: application/json
+
+{
+  "firstName": "María",
+  "lastName": "Gómez",
+  "email": "maria@example.com"
+}
+
+### Listar todos los clientes
+GET {{baseUrl}}/clients
+
+### Buscar clientes por nombre o apellido
+GET {{baseUrl}}/clients?search=gómez
+
+### Obtener un cliente con sus direcciones
+GET {{baseUrl}}/clients/{{clientId}}
+
+### Actualizar los datos de un cliente
+PUT {{baseUrl}}/clients/{{clientId}}
+Content-Type: application/json
+
+{
+  "firstName": "Juan Carlos",
+  "lastName": "Pérez",
+  "email": "juancarlos@example.com",
+  "phone": "809-555-9999"
+}
+
+
+### =============== DIRECCIONES ===============
+
+### Listar las direcciones de un cliente
+GET {{baseUrl}}/clients/{{clientId}}/addresses
+
+### Agregar una dirección a un cliente
+POST {{baseUrl}}/clients/{{clientId}}/addresses
+Content-Type: application/json
+
+{
+  "street": "Calle 5 #20",
+  "city": "La Vega",
+  "province": "La Vega",
+  "postalCode": "41000",
+  "country": "República Dominicana"
+}
+
+### Obtener una dirección de un cliente
+GET {{baseUrl}}/clients/{{clientId}}/addresses/{{addressId}}
+
+### Actualizar una dirección
+PUT {{baseUrl}}/clients/{{clientId}}/addresses/{{addressId}}
+Content-Type: application/json
+
+{
+  "street": "Calle 1 #12",
+  "city": "Santo Domingo",
+  "province": "Distrito Nacional",
+  "postalCode": "10101",
+  "country": "República Dominicana"
+}
+
+### Eliminar una dirección
+DELETE {{baseUrl}}/clients/{{clientId}}/addresses/{{addressId}}
+
+
+### =============== ERRORES ===============
+
+### 400 - Datos inválidos (nombre vacío y email mal escrito)
+POST {{baseUrl}}/clients
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Pérez",
+  "email": "no-es-un-email"
+}
+
+### 409 - Email repetido (ejecutar después de crear a María)
+POST {{baseUrl}}/clients
+Content-Type: application/json
+
+{
+  "firstName": "Otra",
+  "lastName": "Persona",
+  "email": "maria@example.com"
+}
+
+### 404 - Cliente que no existe
+GET {{baseUrl}}/clients/9999
+
+
+### =============== ELIMINAR CLIENTE ===============
+
+### Eliminar un cliente (también borra todas sus direcciones)
+DELETE {{baseUrl}}/clients/{{clientId}}
