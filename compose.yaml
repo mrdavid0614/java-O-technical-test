@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: oriontek-postgres
+    environment:
+      POSTGRES_DB: oriontek
+      POSTGRES_USER: oriontek
+      POSTGRES_PASSWORD: oriontek
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
